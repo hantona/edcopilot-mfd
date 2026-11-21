@@ -1,0 +1,7 @@
+<LOClear>
+<LOTitle>Outfitters - 4E Bust Laser Fixed
+<LOStructure>NumSelector|SystemAndStation|Spacer2|PlatformSize|Spacer2|SpaceOrPlanet|Spacer2|StarDistance|Spacer2|Distance
+<LOResults>1|Burst Laser Only (Burst Laser Station)|L|N|62|25.17
+<LOBlank>5
+<GUIKILLANIMATION>
+<switchTo:displaylocations:endSwitch>

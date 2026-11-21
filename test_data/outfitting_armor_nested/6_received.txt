@@ -1,0 +1,10 @@
+<LOClear>
+<LOTitle>Outfitters - 4E Bust Laser Fixed
+<LOStructure>NumSelector|SystemAndStation|Spacer2|PlatformSize|Spacer2|SpaceOrPlanet|Spacer2|StarDistance|Spacer2|Distance
+<LOResults>1|HIP 73408 (Bennett Dock) (-20% weapon discount)|L|N|2509|18.00
+<LOResults>2|Col 285 Sector IT-Z a43-6 (Farpoint Station)|L|Y|2754|22.51
+<LOResults>3|Nungk (Shawl Depot)|L|Y|1466|24.98
+<LOResults>4|Burst Laser Only (Burst Laser Station)|L|N|62|25.17
+<LOBlank>5
+<GUIKILLANIMATION>
+<switchTo:displaylocations:endSwitch>

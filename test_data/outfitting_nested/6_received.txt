@@ -1,0 +1,14 @@
+<LTClear>
+<LTModule>Burst Laser
+<LTDetail>1~1 Foxtrot Fixed
+<LTDetail>2~1 Golf Turreted
+<LTDetail>3~1 Golf Gimballed
+<LTDetail>4~2 Foxtrot Turreted
+<LTDetail>5~2 Echo Fixed
+<LTDetail>6~2 Foxtrot Gimballed
+<LTDetail>7~3 Echo Turreted
+<LTDetail>8~3 Delta Fixed
+<LTDetail>9~3 Echo Gimballed
+<LTDetail>10~4 Echo Fixed
+<LTDetail>11~4 Echo Gimballed
+<LTDisplay>

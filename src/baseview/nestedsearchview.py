@@ -117,12 +117,14 @@ class NestedSearchView(DelegatingView):
 
         return updated
 
+    def include_category_in_subtitle(self):
+        return True
 
     def get_subtitle_list(self):
         subtitle_list = []
 
         if self.active_view:
-            if self.selected_category:
+            if self.selected_category and self.include_category_in_subtitle():
                 subtitle_list.append(self.selected_category)
             subtitle_list.append(self.selected_label)
             subtitle_list.extend(self.active_view.get_subtitle_list())
