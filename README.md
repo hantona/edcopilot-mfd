@@ -11,6 +11,10 @@ The display requires EDCopilot and EDCopter to be running.
 * Mining hotspot search filtered to only the commodities that have hotspots
 * Displays live heading and distance to known biological samples
 * Outfitting search includes prices for equipment and armor
+* Allows searching for multiple outfitting items
+  * Each outfitting search result listing includes an 'Add additional item' entry that starts a search for an additional item
+  * The results of this search will be filtered to only include stations listed in the last search
+  * Each search only returns the closest 75 stations, so there is a possibility that the combined search will return nothing when no nearby stations offer all the selected items
 
 ## Known Issues
 

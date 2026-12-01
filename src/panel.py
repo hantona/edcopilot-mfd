@@ -324,8 +324,8 @@ class Panel:
         for tab in self.tabs:
             if tab.needs_client():
                 client = self.edcopilot_socket.create_client(tab.get_view_id())
-                client.message_handler = lambda message_type, message, tab=tab: (
-                    self.add_data_for_tab(tab, message_type, message))
+                client.message_handler = lambda message_type, message, tab=tab: self.add_data_for_tab(tab,
+                                                                                         message_type, message)
                 tab.client = client
                 client.ready_handler = lambda client=client, tab=tab: self._client_ready(client, tab)
 
