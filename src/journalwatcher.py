@@ -127,8 +127,11 @@ class JournalWatcher(PatternMatchingEventHandler):
     def read_journal(self, file):
         self.log.debug(f"Reading journal file {file}")
         while line := file.readline():
-            if "LoadGame" in line or "ShipyardSwap" in line or "ShipyardBuy" in line:
-                self.handle_ship_event(line)
+            try:
+                if "LoadGame" in line or "ShipyardSwap" in line or "ShipyardBuy" in line:
+                    self.handle_ship_event(line)
+            except Exception as e:
+                self.log.exception(f"Error processing journal file line {line}", e)
 
 
     def handle_ship_event(self, line):
