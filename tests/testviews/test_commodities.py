@@ -24,7 +24,7 @@ class CommoditiesTestCase(unittest.TestCase):
 
         selection_history = []
 
-        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 4,
+        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 3,
                                                        "Commodities", "Commodities",
                                                        None, None, view_items, selection_history, title, "", footer_hint="Waiting for list of commodities")
         commodity_categories = ["Chemicals", "Consumer Items", "Legal Drugs", "Foods", "Industrial Materials",
@@ -76,7 +76,7 @@ class CommoditiesTestCase(unittest.TestCase):
 
         selection_history = []
 
-        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 4,
+        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 3,
                                                        "Commodities", "Commodities",
                                                        None, None, view_items, selection_history, title, "", footer_hint="Waiting for list of commodities")
         commodity_categories = ["Chemicals", "Consumer Items", "Legal Drugs", "Foods", "Industrial Materials",

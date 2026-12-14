@@ -111,49 +111,6 @@ class JournalWatcherTest(unittest.TestCase):
         self.assertEqual("Anaconda", watcher.get_ship_type())
 
 
-    def test_bounty_pay_individual(self):
-        watch_dir = testdata.temp_path()
-        watch_dir.mkdir(parents=True, exist_ok=True)
-        watcher = JournalWatcher(journal_path=str(watch_dir))
-
-        self.read_journal(watcher, "journal_watcher/commit_crime1.json")
-        self.assertEqual({"Intergalactic Nova Republic"}, watcher.wanted_factions)
-
-        self.read_journal(watcher, "journal_watcher/commit_crime2.json")
-        self.assertEqual({"Federal Reclamation Co", "Intergalactic Nova Republic"}, watcher.wanted_factions)
-
-        self.read_journal(watcher, "journal_watcher/pay_bounty1.json")
-        self.assertEqual({"Federal Reclamation Co"}, watcher.wanted_factions)
-
-    def test_bounty_pay_all(self):
-        watch_dir = testdata.temp_path()
-        watch_dir.mkdir(parents=True, exist_ok=True)
-        watcher = JournalWatcher(journal_path=str(watch_dir))
-
-        self.read_journal(watcher, "journal_watcher/commit_crime1.json")
-        self.assertEqual({"Intergalactic Nova Republic"}, watcher.wanted_factions)
-
-        self.read_journal(watcher, "journal_watcher/commit_crime2.json")
-        self.assertEqual({"Federal Reclamation Co", "Intergalactic Nova Republic"}, watcher.wanted_factions)
-
-        self.read_journal(watcher, "journal_watcher/pay_bounty_all.json")
-        self.assertEqual(set(), watcher.wanted_factions)
-
-    def test_bounty_impounded(self):
-        watch_dir = testdata.temp_path()
-        watch_dir.mkdir(parents=True, exist_ok=True)
-        watcher = JournalWatcher(journal_path=str(watch_dir))
-
-        self.read_journal(watcher, "journal_watcher/commit_crime1.json")
-        self.assertEqual({"Intergalactic Nova Republic"}, watcher.wanted_factions)
-
-        self.read_journal(watcher, "journal_watcher/commit_crime2.json")
-        self.assertEqual({"Federal Reclamation Co", "Intergalactic Nova Republic"}, watcher.wanted_factions)
-
-        self.read_journal(watcher, "journal_watcher/clear_impound.json")
-        self.assertEqual(set(), watcher.wanted_factions)
-
-
     @staticmethod
     def read_journal(watcher: JournalWatcher, journal_file="journal_watcher/commit_crime1.json"):
         with open(testdata.test_file_path(journal_file)) as f:

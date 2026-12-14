@@ -25,7 +25,7 @@ class CommoditiesFullTest(unittest.TestCase):
 
         selection_history = []
 
-        category_items = self.places_panel.select_item_index_and_id_with_client(self, "Places", "Places", 4,
+        category_items = self.places_panel.select_item_index_and_id_with_client(self, "Places", "Places", 3,
                                                        "Commodities", "Commodities",
                                                        None, None, view_items, selection_history, title, "", footer_hint="Waiting for list of commodities",
                                                                                 immediate_results=True)
@@ -80,7 +80,7 @@ class CommoditiesFullTest(unittest.TestCase):
 
         selection_history = []
 
-        category_items = self.places_panel.select_item_index_and_id_with_client(self, "Places", "Places", 4,
+        category_items = self.places_panel.select_item_index_and_id_with_client(self, "Places", "Places", 3,
                                                        "Commodities", "Commodities",
                                                        None, None, view_items, selection_history, title, "", footer_hint="Waiting for list of commodities",
                                                   immediate_results=True)

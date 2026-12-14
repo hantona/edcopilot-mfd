@@ -9,7 +9,6 @@ from edcopilot.edcopilotsocket import EDCopilotSocket
 from eventhandler import EventLogHandler
 from journalwatcher import JournalWatcher
 from localaddress import get_local_ip_address
-from spansh_systems import SpanshSystems
 from views.informationview import InformationView
 from panel import Panel
 from status import Status
@@ -44,11 +43,9 @@ class Application:
         self.edcopilot_socket.add_broadcast_handler(self.system_name_listener.broadcast_handler)
         self.edcopilot_socket.add_broadcast_handler(self.voicelog_broadcast_handler)
 
-        self.spansh_systems = SpanshSystems()
-
         self.voicelog_view = VoicelogView()
 
-        self.panel.add_tab(PlacesView(self.journal_watcher, self.spansh_systems))
+        self.panel.add_tab(PlacesView(self.journal_watcher))
         self.panel.add_tab(InformationView(self.system_name_listener))
         self.panel.add_tab(self.voicelog_view)
         self.panel.activate_tab("Places")

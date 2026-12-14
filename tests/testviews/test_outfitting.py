@@ -35,7 +35,7 @@ class OutfittingTestCase(unittest.TestCase):
         selection_history = []
 
         title = "Outfitting"
-        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 5,
+        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 4,
                                                   title, title,
                                                   None, None, view_items, selection_history, title, "", footer_hint="Waiting for list of outfitting parts")
         assert_labels(self, category_items,
@@ -86,7 +86,7 @@ class OutfittingTestCase(unittest.TestCase):
 
         selection_history = []
 
-        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 5,
+        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 4,
                                                        "Outfitting", "Outfitting",
                                                        None, None, view_items, selection_history,
                                                         title, "",
@@ -122,7 +122,7 @@ class OutfittingTestCase(unittest.TestCase):
         selection_history = []
 
         title = "Outfitting"
-        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 5,
+        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 4,
                                                   title, title,
                                                   None, None, view_items, selection_history, title, "", footer_hint="Waiting for list of outfitting parts")
         assert_labels(self, category_items,
@@ -208,7 +208,7 @@ class OutfittingTestCase(unittest.TestCase):
         selection_history = []
 
         title = "Outfitting"
-        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 5,
+        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 4,
                                                   title, title,
                                                   None, None, view_items, selection_history, title, "",
                                                   footer_hint="Waiting for list of outfitting parts")
@@ -302,7 +302,7 @@ class OutfittingTestCase(unittest.TestCase):
         selection_history = []
 
         title = "Outfitting"
-        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 5,
+        category_items = select_item_index_and_id(self, self.places_panel, "Places", "Places", 4,
                                                   title, title,
                                                   None, None, view_items, selection_history, title, "", footer_hint="Waiting for list of outfitting parts")
         assert_labels(self, category_items,

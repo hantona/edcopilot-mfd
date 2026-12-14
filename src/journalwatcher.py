@@ -35,7 +35,6 @@ class JournalWatcher(PatternMatchingEventHandler):
         self.files_processed = threading.Event()
 
         self.ship_name = None
-        self.wanted_factions = set()
 
         # Initial scan reads 3 days of journal files
         self.scan_start_time = time.time() - 3 * 24 * 60 * 60
@@ -128,10 +127,12 @@ class JournalWatcher(PatternMatchingEventHandler):
     def read_journal(self, file):
         self.log.debug(f"Reading journal file {file}")
         while line := file.readline():
-            if "LoadGame" in line or "ShipyardSwap" in line or "ShipyardBuy" in line:
-                self.handle_ship_event(line)
-            elif "CommitCrime" in line or "PayBounties" in line or "ClearImpound" in line:
-                self.handle_crime_event(line)
+            try:
+                if "LoadGame" in line or "ShipyardSwap" in line or "ShipyardBuy" in line:
+                    self.handle_ship_event(line)
+            except Exception as e:
+                self.log.exception(f"Error processing journal file line {line}", e)
+
 
     def handle_ship_event(self, line):
         # The journal file does not consistently provide localized ship type names.
@@ -174,38 +175,8 @@ class JournalWatcher(PatternMatchingEventHandler):
             self.ship_name = new_ship_localised
 
 
-    def handle_crime_event(self, line):
-        entry = json.loads(line)
-        if entry["event"] == "ClearImpound":
-            self.log.debug("Cleared impound - resetting wanted factions")
-            self.wanted_factions.clear()
-        elif entry["event"] == "PayBounties":
-            faction = entry.get('Faction')
-            all_fines = entry.get("AllFines")
-
-            if faction:
-                if faction in self.wanted_factions:
-                    self.log.debug(f"Paid bounty for crime against {faction}")
-                    self.wanted_factions.remove(faction)
-                else:
-                    self.log.warning(f"Paid a bounty for a crime against {faction} when it was not in the wanted set")
-            elif all_fines:
-                self.log.debug("Paid all bounties")
-                self.wanted_factions.clear()
-            else:
-                self.log.warning("PayBounties journal entry did not contain Faction or AllFines")
-        elif entry["event"] == "CommitCrime":
-            faction = entry['Faction']
-            self.log.debug(f"Committed a crime against faction {faction}")
-            self.wanted_factions.add(faction)
-
-
     def get_ship_type(self):
         return self.ship_name
-
-
-    def get_wanted_factions(self):
-        return list(self.wanted_factions)
 
 
     def on_any_event(self, event: FileSystemEvent) -> None:

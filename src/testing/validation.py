@@ -7,7 +7,6 @@ from items.listitem import ListItem
 from journalwatcher import JournalWatcher
 from mfdclient.client import Client
 from panel import Panel
-from spansh_systems import SpanshSystems
 from status import Status
 from systemname import SystemNameListener
 from testing.replayclient import ReplayClient
@@ -199,10 +198,8 @@ class TestPanel:
         self.event_handler = EventLogHandler(self.panel, self.global_lock, override_event_path=event_path)
         self.event_handler.start()
 
-        self.spansh_systems = SpanshSystems(stations_file=test_file_path("EDCoPilot.SpanshSystems.txt"))
-
         if tab_name == "Places":
-            places_view = PlacesView(self.journal_watcher, self.spansh_systems)
+            places_view = PlacesView(self.journal_watcher)
             places_view.client = self.client
             self.panel.add_tab(places_view)
             self.panel.activate_tab("Places")

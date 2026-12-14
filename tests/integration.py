@@ -59,7 +59,6 @@ class IntegrationTestCase(unittest.TestCase):
         self.wait_for_ready(application.status)
         logging.debug("test ready")
 
-        self.simple_view_check("Places", "Interstellar Factors")
         self.simple_view_check("Places", "Raw Materials Trader")
         self.simple_view_check("Places", "Encoded Materials Trader")
         self.simple_view_check("Places", "Manufactured Materials Trader")

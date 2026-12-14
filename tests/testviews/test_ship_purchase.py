@@ -13,7 +13,7 @@ class ShipPurchaseTestCase(unittest.TestCase):
 
         selection_history = []
 
-        ship_items = select_item_index_and_id(self, places_panel, "Places", "Places", 6,
+        ship_items = select_item_index_and_id(self, places_panel, "Places", "Places", 5,
                                                        "Ship Purchases", "Ship Purchases",
                                                        None, None, view_items, selection_history,
                                               "Ship Purchases", "",
