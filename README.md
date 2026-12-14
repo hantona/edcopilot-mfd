@@ -2,7 +2,7 @@
 
 EDCopilot-MFD displays parts of the EDCopilot interface in an EDVR MFD display.
 
-The display requires EDCopilot and EDCopter to be running.
+The display requires EDCopilot to be running.
 
 ## Features
 * Native keyboard and HOTAS navigation

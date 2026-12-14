@@ -7,13 +7,11 @@ from views.simpleviews import RepairView
 from views.shippurchaseview import ShipPurchaseView
 from views.simpleviews import GuardianTechView, HumanTechView
 from views.simpleviews import EncodedMaterialView, ManufacturedMaterialsView
-from views.interstellarfactors import InterstellarFactorsView
 
 
 class PlacesView(NestedView):
-    def __init__(self, journal_watcher, spansh_systems):
+    def __init__(self, journal_watcher):
         places_views = [
-            InterstellarFactorsView(spansh_systems, journal_watcher),
             RawMaterialsView(),
             EncodedMaterialView(),
             ManufacturedMaterialsView(),

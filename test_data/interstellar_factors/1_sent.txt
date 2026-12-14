@@ -1,1 +1,0 @@
-<switchTo:#1:locationsearch:endSwitch>
